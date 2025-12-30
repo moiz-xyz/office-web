@@ -1,0 +1,486 @@
+
+@import "tailwindcss";
+
+
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-cabin: "Cabin", sans-serif;
+  --font-Instrument-Serif:"Instrument Serif", 'serif'
+}
+:root {
+  --darkblue: #3F2FEE;
+  --white: #FFFFFF;
+  --black: #212121;
+  --Darkblack: #090909;
+  --gray: #475569;
+  --brand-yellow: #EBFE5B;
+  --yellow: #FFD500;
+  --orange: #FF531A;
+  --logo-color: #C33B00;
+  --service-btn-color: #1B1B1B;
+--service-hero-bg: linear-gradient(0deg, #000000 , #3F2FEE);
+--servviceIcon : #E3E2E5 ;
+--green : #049D49;
+--purple : #6E14CF;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    /* --foreground: #ededed;  */
+  }
+}
+
+body {
+  background: var(--foreground);
+  color: var(--background);
+  font-family: "cabin";
+  
+}
+
+
+
+@layer base {
+  body {
+    @apply font-cabin;
+  }
+}
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(100px);
+  transition: all 0.8s ease-out;
+}
+
+.fade-up.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.logo-animate {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.navlist-animate {
+  animation: fadeInUp 1s ease-out forwards;
+  animation-delay: 0.3s;
+}
+
+.btn-animate {
+  animation: fadeInUp 1.2s ease-out forwards;
+  animation-delay: 0.6s;
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInRight {
+  0% {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.fade-in-right {
+  animation: fadeInRight 1s ease-out forwards;
+  opacity: 0;
+}
+
+/* Delay helpers for sequencing */
+.delay-1 {
+  animation-delay: 0.2s;
+}
+.delay-2 {
+  animation-delay: 0.4s;
+}
+.delay-3 {
+  animation-delay: 0.6s;
+}
+
+
+
+/* Infinite Scroll Animations for Trusted Clients */
+@keyframes scrollLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scrollRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes scrollLeftMobile {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scrollRightMobile {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.animate-scroll-left {
+  will-change: transform;
+  animation: scrollLeft 160s linear infinite;
+}
+
+.animate-scroll-right {
+  will-change: transform;
+  animation: scrollRight 160s linear infinite;
+}
+
+.animate-scroll-left-mobile {
+  will-change: transform;
+  animation: scrollLeftMobile 160s linear infinite;
+}
+
+.animate-scroll-right-mobile {
+  will-change: transform;
+  animation: scrollRightMobile  160s linear infinite;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.8s ease-in-out;
+}
+/* Typing Animation for Announcement Bar */
+/* Consistent timing for both texts:
+   Text 1: 90 characters - 2.5s typing, 1.5s pause, 1.5s erase, 0.3s pause = 5.8s
+   Text 2: 50 characters - 1.4s typing, 1.5s pause, 1.5s erase, 0.3s pause = 4.7s
+   Total cycle: 10.5s
+   Text 1: 0% - 55.2% (5.8s / 10.5s)
+   Text 2: 55.2% - 100% (4.7s / 10.5s)
+*/
+
+/* Text 1 Animation - wrapper opacity */
+@keyframes typing-text-1 {
+  0% {
+    opacity: 1;
+  }
+  55.2% {
+    opacity: 1;
+  }
+  55.3% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Text 1 Animation - text width */
+@keyframes typing-text-1-width {
+  0% {
+    width: 0;
+  }
+  23.8% {
+    width: 100%;
+  }
+  38.1% {
+    width: 100%;
+  }
+  52.4% {
+    width: 0;
+  }
+  100% {
+    width: 0;
+  }
+}
+
+/* Text 2 Animation - wrapper opacity */
+@keyframes typing-text-2 {
+  0% {
+    opacity: 0;
+  }
+  55.2% {
+    opacity: 0;
+  }
+  55.3% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Text 2 Animation - text width */
+@keyframes typing-text-2-width {
+  0% {
+    width: 0;
+  }
+  55.2% {
+    width: 0;
+  }
+  55.3% {
+    width: 0;
+  }
+  68.6% {
+    width: 100%;
+  }
+  82.9% {
+    width: 100%;
+  }
+  97.1% {
+    width: 0;
+  }
+  100% {
+    width: 0;
+  }
+}
+
+@keyframes blink-cursor {
+  0%, 50% {
+    opacity: 1;
+  }
+  51%, 100% {
+    opacity: 0;
+  }
+}
+
+.typing-container {
+  display: inline-block;
+  position: relative;
+  text-align: center;
+  min-width: 1px;
+  min-height: 1.5em;
+}
+
+.typing-text-wrapper {
+  display: inline-block;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.typing-text {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 0;
+  vertical-align: middle;
+  letter-spacing: 0.05em;
+  word-spacing: 0.1em;
+}
+
+.typing-text-1 {
+  opacity: 1;
+  animation: typing-text-1 10.5s linear infinite;
+}
+
+.typing-text-1 .typing-text {
+  animation: typing-text-1-width 10.5s steps(90, end) infinite;
+}
+
+.typing-text-2 {
+  opacity: 0;
+  animation: typing-text-2 10.5s linear infinite;
+}
+
+.typing-text-2 .typing-text {
+  animation: typing-text-2-width 10.5s steps(50, end) infinite;
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background-color: var(--white);
+  margin-left: 4px;
+  vertical-align: middle;
+  animation: blink-cursor 0.4s step-end infinite;
+}
+
+/* Mobile Sliding Animation */
+@keyframes slide {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-33.333%);
+  }
+}
+
+.sliding-text-container {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.sliding-text-wrapper {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: slide 30s linear infinite;
+  will-change: transform;
+}
+
+.sliding-text {
+  display: inline-block;
+  padding: 0 30px;
+  white-space: nowrap;
+  font-size: clamp(0.6875rem, 1.6vw, 0.8125rem);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  word-spacing: 0.1em;
+}
+
+@media (max-width: 768px) {
+  .typing-text {
+    white-space: normal;
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+  
+  .typing-cursor {
+    vertical-align: baseline;
+  }
+}
+.navbar-class {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+/* --- HERO SECTION ANIMATIONS --- */
+
+
+@keyframes navbarSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.navbar-slide-show {
+  animation: navbarSlideDown 1s ease-out forwards;
+}
+
+
+/* Hero Section */
+@keyframes slideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* 🔹 Image ke default state (before animation) */
+.hero-image {
+  opacity: 0;
+  transform: translateX(60px);
+  transition: opacity 0.8s ease-out, transform 2s ease-out;
+}
+
+/* 🔹 Jab class add ho jaye */
+.slide-right-in-show {
+  opacity: 1;
+  transform: translateX(0);
+  animation: slide-right-in 2s ease-out forwards;
+}
+
+/* 🔹 Actual keyframes */
+@keyframes slide-right-in {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.slide-left-show {
+  animation: slideLeft 1.5s ease-out forwards;
+}
+
+.slide-up-show {
+  animation: slideUp 1s ease-out forwards;
+}
+
+.cta-btn {
+  @apply cursor-pointer;
+}
+
+.hero-cta.slide-left-show {
+  opacity: 1 !important;
+  cursor: pointer;
+}
+
+button{
+ cursor: pointer;
+}
+@keyframes navbar-slide-down {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.navbar-slide-down {
+  animation: navbar-slide-down 0.8s ease-out forwards;
+}
+
+
